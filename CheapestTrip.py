@@ -54,6 +54,9 @@ graph = {
     'LAX': [('MIA', 400)],
 }
 
-path, price = cheapest_trip(graph, 'JFK', 'SEA')
+start = input("Enter what airport you want to start from: (Examples: JFK, DFW, MIA, DEN, DAL, LAX): ")
+end = input("Enter what airport you want to end at: (Examples: JFK, DFW, MIA, DEN, DAL, LAX): ")
+
+path, price = cheapest_trip(graph, start, end)
 print("Flight route:", path)
 print("Total price: $", price)
