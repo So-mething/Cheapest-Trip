@@ -1,6 +1,6 @@
 import heapq
 
-def cheapest_trick(graph, start, end):
+def cheapest_trip(graph, start, end):
   distances = {start: 0}
   previous = {}
 
@@ -45,4 +45,15 @@ def cheapest_trick(graph, start, end):
 
   return path, distances[end]
     
-  
+graph = {
+    'JFK': [('DFW', 150), ('DAL', 200), ('DEN', 350)],
+    'DFW': [('LAX', 250), ('DAL', 80)],
+    'MIA': [('JFK', 300), ('LAX', 400)],
+    'DEN': [('MIA', 200), ('JFK', 350)],
+    'DAL': [('LAX', 100)],
+    'LAX': [('MIA', 400)],
+}
+
+path, price = cheapest_trip(graph, 'JFK', 'SEA')
+print("Flight route:", path)
+print("Total price: $", price)
